@@ -1,122 +1,217 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+
+import { useState } from 'react';
+import { motion } from 'motion/react';
+
+import {
+  Mail,
+  ArrowDown,
+  Sparkles,
+  Star,
+} from "lucide-react";
+
+import {
+  FaGithub,
+  FaLinkedin,
+} from "react-icons/fa";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [activeMenu, setActiveMenu] = useState('Home');
+
+  const navigation = [
+    'Home',
+    'About',
+    'Projects',
+    'My Toolkit',
+    'Contact',
+  ];
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <main className="portfolio">
+
+      {/* Floating decorations */}
+      <div className="sky-decoration">
+        <motion.div
+          className="cloud cloud-one"
+          animate={{ x: [0, 25, 0] }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        />
+
+        <motion.div
+          className="cloud cloud-two"
+          animate={{ x: [0, -20, 0] }}
+          transition={{
+            duration: 15,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        />
+
+        <motion.div
+          className="floating-star star-one"
+          animate={{ y: [0, -12, 0], rotate: [0, 15, 0] }}
+          transition={{ duration: 4, repeat: Infinity }}
         >
-          Count is {count}
-        </button>
+          ✦
+        </motion.div>
+
+        <motion.div
+          className="floating-star star-two"
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 5, repeat: Infinity }}
+        >
+          ✧
+        </motion.div>
+      </div>
+
+      {/* Navigation */}
+      <header className="navbar">
+        <a href="#home" className="logo">
+          <span className="logo-icon">✿</span>
+          jessie's world
+        </a>
+
+        <nav className="nav-links">
+          {navigation.map((item) => (
+            <a
+              key={item}
+              href={`#${item.toLowerCase().replaceAll(' ', '-')}`}
+              className={
+                activeMenu === item ? 'nav-link active' : 'nav-link'
+              }
+              onClick={() => setActiveMenu(item)}
+            >
+              {item}
+            </a>
+          ))}
+        </nav>
+
+        <a href="#contact" className="contact-button">
+          Say hello <Sparkles size={15} />
+        </a>
+      </header>
+
+      {/* Hero */}
+      <section className="hero" id="home">
+
+        <motion.div
+          className="hero-content"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9 }}
+        >
+          <div className="welcome-tag">
+            <Star size={14} />
+            <span>Welcome to my little corner of the internet</span>
+          </div>
+
+          <p className="handwritten">Oh, hello there!</p>
+
+          <h1>
+            I'm Jessie<span className="pink-dot">.</span>
+            <br />
+            I build things
+            <br />
+            <span className="gradient-text">
+              with code & curiosity.
+            </span>
+          </h1>
+
+          <p className="hero-description">
+            Software developer, problem solver and enthusiastic
+            builder of things. I love exploring technology,
+            solving interesting problems and bringing ideas to life.
+          </p>
+
+          <div className="hero-buttons">
+            <a href="#projects" className="primary-button">
+              Explore my projects
+              <ArrowDown size={17} />
+            </a>
+
+            <a href="#about" className="secondary-button">
+              A little about me
+            </a>
+          </div>
+
+          <div className="social-links">
+            <a
+              href="https://github.com/pestopastaaaa"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+            >
+              <FaGithub size={19} />
+            </a>
+
+            <a
+              href="https://linkedin.com/in/jessie-jeyasingh"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedin size={19} />
+            </a>
+
+            <a
+              href="mailto:jessie.josephjeyasingh@gmail.com"
+              aria-label="Email"
+            >
+              <Mail size={19} />
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Mascot */}
+        <motion.div
+          className="mascot-area"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.3 }}
+        >
+          <div className="mascot-glow" />
+
+          <motion.div
+            className="mascot"
+            animate={{ y: [0, -12, 0], rotate: [0, 3, 0] }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+          >
+            <div className="mascot-antenna">✦</div>
+            <div className="mascot-face">
+              <div className="mascot-eyes">
+                <span />
+                <span />
+              </div>
+              <div className="mascot-cheeks">
+                <span />
+                <span />
+              </div>
+              <div className="mascot-smile" />
+            </div>
+            <div className="mascot-body" />
+          </motion.div>
+
+          <div className="mascot-note">
+            <span>✎</span> your friendly neighbourhood coder!
+          </div>
+        </motion.div>
+
       </section>
 
-      <div className="ticks"></div>
+      <footer className="hero-footer">
+        <span>Made with curiosity & a little bit of magic ✦</span>
+        <span>Scroll to explore ↓</span>
+      </footer>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    </main>
+  );
 }
 
-export default App
+export default App;
