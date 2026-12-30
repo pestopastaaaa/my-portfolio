@@ -1,0 +1,242 @@
+
+/* REELS SECTION */
+
+.reels-section {
+  position: relative;
+  padding: 100px 7% 110px;
+  background: #FCE7F3;
+  color: #29445A;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.reels-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 45px;
+}
+
+.reels-eyebrow {
+  display: inline-block;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #B7789A;
+  margin-bottom: 14px;
+}
+
+.reels-heading h2 {
+  font-family: "Fraunces", serif;
+  font-size: clamp(2.3rem, 5vw, 3.7rem);
+  margin: 0 0 15px;
+}
+
+.reels-heading h2 span {
+  color: #D77EAA;
+}
+
+.reels-heading p {
+  font-family: "DM Sans", sans-serif;
+  color: #718494;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* PHONE FRAME */
+
+.reels-phone {
+  position: relative;
+  z-index: 2;
+  width: 390px;
+  max-width: 100%;
+  height: 760px;
+  background: #29445A;
+  border: 8px solid #29445A;
+  border-radius: 42px;
+  box-shadow:
+    0 25px 60px rgba(73, 55, 78, 0.2),
+    0 8px 18px rgba(73, 55, 78, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* PHONE TOP */
+
+.phone-top {
+  height: 43px;
+  flex-shrink: 0;
+  background: #29445A;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.phone-camera {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #91A9B8;
+  box-shadow: 0 0 0 4px #40596C;
+}
+
+.phone-live-dot {
+  color: #E99ABF;
+  font-size: 0.65rem;
+}
+
+/* SCROLLABLE PHONE SCREEN */
+
+.phone-screen {
+  flex: 1;
+  min-height: 0;
+  background: #F7F4F6;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #D99DBB #F7F4F6;
+}
+
+.phone-screen::-webkit-scrollbar {
+  width: 6px;
+}
+
+.phone-screen::-webkit-scrollbar-track {
+  background: #F7F4F6;
+}
+
+.phone-screen::-webkit-scrollbar-thumb {
+  background: #D99DBB;
+  border-radius: 10px;
+}
+
+.reels-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 15px 10px 25px;
+}
+
+.reel-item {
+  width: 100%;
+  min-width: 0;
+  background: white;
+  border-radius: 15px;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(41, 68, 90, 0.07);
+}
+
+.reel-number {
+  color: #B7789A;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 0 0 9px 3px;
+}
+
+/* INSTAGRAM EMBED */
+
+.reel-item .instagram-media {
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* PHONE BOTTOM */
+
+.phone-bottom {
+  height: 25px;
+  flex-shrink: 0;
+  background: #29445A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-home-indicator {
+  width: 85px;
+  height: 4px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* INSTAGRAM LINK */
+
+.reels-instagram-link {
+  display: inline-flex;
+  margin-top: 28px;
+  padding: 12px 22px;
+  border-radius: 25px;
+  background: white;
+  color: #A96589;
+  text-decoration: none;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 5px 15px rgba(73, 55, 78, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.reels-instagram-link:hover {
+  transform: translateY(-3px);
+}
+
+/* SCRAPBOOK DECORATIONS */
+
+.reels-decoration {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.reels-decoration-one {
+  top: 36%;
+  left: 15%;
+  font-size: 4rem;
+  color: #F0C96D;
+  transform: rotate(-15deg);
+}
+
+.reels-decoration-two {
+  right: 15%;
+  bottom: 25%;
+  font-size: 4.5rem;
+  color: #E99ABF;
+  transform: rotate(12deg);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .reels-section {
+    padding: 75px 5% 85px;
+  }
+
+  .reels-phone {
+    width: 100%;
+    max-width: 370px;
+    height: 700px;
+    border-radius: 35px;
+  }
+
+  .reels-decoration-one {
+    left: 3%;
+    font-size: 2.5rem;
+  }
+
+  .reels-decoration-two {
+    right: 3%;
+    font-size: 2.8rem;
+  }
+}

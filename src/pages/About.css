@@ -1,0 +1,392 @@
+
+.about-page {
+  min-height: 100vh;
+  padding: 110px 7% 70px;
+  background: #EAF9FF;
+  color: #29445A;
+  overflow: hidden;
+}
+
+.about-heading {
+  text-align: center;
+  margin: 20px auto 75px;
+  max-width: 650px;
+}
+
+.handwritten {
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+  color: #5289A5;
+}
+
+.about-heading h1 {
+  font-family: "Fraunces", serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  margin: 8px 0;
+}
+
+.about-heading p,
+.section-heading p {
+  color: #60798A;
+  line-height: 1.7;
+}
+
+/* INTRODUCTION */
+
+.about-intro {
+  max-width: 1050px;
+  margin: 0 auto 120px;
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr;
+  align-items: center;
+  gap: 65px;
+  position: relative;
+}
+
+.intro-paper {
+  background: transparent;
+  padding: 45px;
+  border-radius: 5px;
+  box-shadow: none;
+  transform: rotate(-1.5deg);
+  position: relative;
+}
+
+.paper-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #6991A8;
+  margin-bottom: 20px;
+}
+
+.intro-paper h2,
+.section-heading h2 {
+  font-family: "Fraunces", serif;
+  font-size: 2.3rem;
+  margin: 0 0 20px;
+}
+
+.intro-paper p {
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: #526A7B;
+  margin-bottom: 15px;
+}
+
+.intro-note {
+  display: block;
+  text-align: right;
+  margin-top: 25px;
+}
+
+.about-decoration {
+  position: absolute;
+  pointer-events: none;
+}
+
+.about-star {
+  top: -35px;
+  right: 40%;
+  color: #F0C84B;
+  font-size: 3rem;
+}
+
+.about-sparkle {
+  bottom: -30px;
+  right: 3%;
+  color: #7CC8A2;
+  font-size: 2rem;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading h2 {
+  margin: 5px 0 10px;
+}
+
+/* EDUCATION */
+
+.education-section {
+  max-width: 950px;
+  margin: 0 auto 120px;
+}
+
+.education-timeline {
+  display: grid;
+  grid-template-columns: 1fr 55px 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.education-card {
+  background: transparent;
+  padding: 30px;
+  min-height: 270px;
+  box-shadow: none;
+  position: relative;
+}
+
+.school-card {
+  transform: rotate(-2deg);
+}
+
+.uni-card {
+  background: transparent;
+  transform: rotate(2deg);
+}
+
+.education-year {
+  display: block;
+  font-size: 0.75rem;
+  color: #7191A2;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.education-card h3 {
+  font-family: "Fraunces", serif;
+  font-size: 1.4rem;
+  margin: 0 0 8px;
+}
+
+.education-card p {
+  line-height: 1.6;
+  color: #60798A;
+}
+
+.education-description {
+  font-size: 0.9rem;
+}
+
+.education-card .handwritten {
+  display: block;
+  text-align: right;
+  margin-top: 18px;
+}
+
+.timeline-connector {
+  text-align: center;
+  font-size: 2rem;
+  color: #E6BD42;
+}
+
+/* INTERESTS */
+
+.interests-section {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.interest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.interest-card {
+  padding: 28px;
+  min-height: 250px;
+  position: relative;
+  box-shadow: none;
+  background: transparent;
+  transition: transform 0.25s ease;
+}
+
+.interest-card:hover {
+  transform: translateY(-8px) rotate(0deg);
+  box-shadow: 6px 12px 20px rgba(41, 68, 90, 0.12);
+}
+
+.interest-card:nth-child(odd) {
+  transform: rotate(-1.5deg);
+}
+
+.interest-card:nth-child(even) {
+  transform: rotate(1.5deg);
+}
+
+.interest-card:nth-child(odd):hover,
+.interest-card:nth-child(even):hover {
+  transform: translateY(-8px) rotate(0deg);
+}
+
+
+.interest-number {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  font-size: 0.7rem;
+  color: #7892A2;
+}
+
+.interest-emoji {
+  font-size: 2.2rem;
+}
+
+.interest-card h3 {
+  font-family: "Fraunces", serif;
+  font-size: 1.3rem;
+  margin: 15px 0 8px;
+}
+
+.interest-card p {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: #526A7B;
+}
+
+.interest-note {
+  display: block;
+  text-align: right;
+  margin-top: 15px;
+  font-size: 1.2rem;
+}
+
+.about-footer {
+  text-align: center;
+  margin-top: 100px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+  .about-page {
+    padding: 100px 6% 50px;
+  }
+
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+
+  .intro-paper {
+  width: 100%;
+  min-height: 250px;
+  box-sizing: border-box;
+  padding: 35px;
+}
+
+
+  .education-timeline {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .timeline-connector {
+    transform: rotate(90deg);
+  }
+
+  .interest-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .interest-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-heading {
+    margin-bottom: 55px;
+  }
+}
+
+
+/* PHOTO COLLAGE */
+
+.photo-collage {
+  position: relative;
+  min-height: 430px;
+  width: 100%;
+}
+
+.collage-photo {
+  position: absolute;
+  background: white;
+  padding: 10px 10px 28px;
+  box-shadow: 4px 7px 18px rgba(41, 68, 90, 0.16);
+  transition: transform 0.3s ease;
+}
+
+.collage-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-main {
+  width: 65%;
+  height: 340px;
+  left: 8%;
+  top: 35px;
+  transform: rotate(-4deg);
+  z-index: 1;
+}
+
+.photo-small {
+  width: 45%;
+  height: 180px;
+}
+
+.photo-top {
+  right: 0;
+  top: 0;
+  transform: rotate(7deg);
+  z-index: 2;
+}
+
+.photo-bottom {
+  right: 0;
+  bottom: 0;
+  transform: rotate(-6deg);
+  z-index: 3;
+}
+
+.collage-photo:hover {
+  transform: rotate(0deg) scale(1.04);
+  z-index: 5;
+}
+
+.collage-caption {
+  position: absolute;
+  bottom: -20px;
+  left: 10%;
+  z-index: 4;
+  transform: rotate(-5deg);
+}
+
+.collage-star {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  font-size: 2.5rem;
+  color: #F0C84B;
+  z-index: 4;
+}
+
+/* MOBILE COLLAGE */
+
+@media (max-width: 750px) {
+  .photo-collage {
+    min-height: 390px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .photo-main {
+    height: 300px;
+  }
+
+  .photo-small {
+    height: 150px;
+  }
+}

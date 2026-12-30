@@ -1,0 +1,397 @@
+
+/* FLOATING STUDIO BUTTON */
+
+.studio-toggle {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 22px;
+  background: #29445A;
+  color: white;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #29445A35;
+}
+
+/* EDITOR PANEL */
+
+.studio-panel {
+  position: fixed;
+  right: 24px;
+  bottom: 85px;
+  z-index: 9999;
+  width: 300px;
+  max-height: 78vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 18px;
+  background: #FFFDF2;
+  color: #29445A;
+  box-shadow: 0 8px 35px #29445A30;
+  font-family: "DM Sans", sans-serif;
+}
+
+.studio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.studio-header h3 {
+  font-family: "Fraunces", serif;
+  margin: 0;
+}
+
+.studio-header button {
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.studio-panel p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #60798A;
+}
+
+.studio-panel h4 {
+  margin: 12px 0;
+  font-size: 13px;
+}
+
+.studio-panel hr {
+  border: 0;
+  border-top: 1px solid #DCE8EA;
+  margin: 18px 0;
+}
+
+/* SECTION-BASED SCRAPBOOK LAYERS */
+
+
+/* SECTION-BASED SCRAPBOOK LAYERS */
+
+.about-page {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Every section becomes its own positioning container */
+[data-scrapbook-anchor] {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Separate layers for each decoration type */
+.studio-paper-layer,
+.studio-tape-layer,
+.studio-sticker-layer,
+.studio-notes {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Layer order: back to front */
+.studio-paper-layer {
+  z-index: 0;
+}
+
+.studio-tape-layer {
+  z-index: 4;
+}
+
+.studio-sticker-layer {
+  z-index: 5;
+}
+
+.studio-notes {
+  z-index: 6;
+}
+
+/* Keep intro text above paper */
+.intro-paper > :not(.studio-paper-layer):not(.studio-tape-layer):not(.studio-sticker-layer):not(.studio-notes) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep education and interests content above paper */
+.education-section > :not(.studio-paper-layer):not(.studio-tape-layer):not(.studio-sticker-layer):not(.studio-notes),
+.interests-section > :not(.studio-paper-layer):not(.studio-tape-layer):not(.studio-sticker-layer):not(.studio-notes) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Individual decorations */
+.studio-decoration {
+  position: absolute;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  touch-action: none;
+}
+
+/* Notes */
+.studio-note {
+  position: absolute;
+  min-width: 30px;
+  max-width: 90%;
+  white-space: pre-wrap;
+  touch-action: none;
+  pointer-events: none;
+}
+
+.studio-notes.is-editing .studio-note {
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.studio-notes.is-editing .studio-note:active {
+  cursor: grabbing;
+}
+
+/* Selection */
+.studio-decoration-selected,
+.studio-note-selected {
+  outline: 1px dashed #5289A5;
+  outline-offset: 5px;
+}
+
+/* Editable text helpers */
+.studio-note span[contenteditable="true"]:focus {
+  outline: none;
+}
+
+.studio-drag-handle {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 4px 9px;
+  background: #29445A;
+  color: white;
+  border-radius: 6px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.studio-drag-handle:active {
+  cursor: grabbing;
+}
+
+
+/* EDITOR TABS */
+
+.studio-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.studio-tabs button {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 4px;
+  background: #EAF2F5;
+  color: #60798A;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.studio-tabs button.active {
+  background: #29445A;
+  color: white;
+}
+
+/* ASSET LIBRARY */
+
+.studio-library {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.studio-asset {
+  min-width: 0;
+  border: 1px solid #E2EAEC;
+  border-radius: 9px;
+  padding: 7px;
+  background: white;
+  color: #29445A;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.studio-asset:hover {
+  transform: translateY(-3px);
+}
+
+.studio-asset img {
+  display: block;
+  width: 100%;
+  height: 65px;
+  object-fit: contain;
+}
+
+.studio-asset span {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+}
+
+/* BUTTONS */
+
+.studio-action {
+  width: 100%;
+  border: none;
+  border-radius: 9px;
+  padding: 11px;
+  background: #DDF5FF;
+  color: #29445A;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.studio-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.studio-controls label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.studio-controls textarea,
+.studio-controls select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #D5E2E8;
+  border-radius: 7px;
+  padding: 9px;
+  background: white;
+  color: #29445A;
+  font-family: "DM Sans", sans-serif;
+}
+
+.studio-controls textarea {
+  min-height: 65px;
+  resize: vertical;
+}
+
+.studio-controls input[type="range"] {
+  width: 100%;
+}
+
+.studio-layer-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.studio-layer-controls button {
+  border: none;
+  border-radius: 7px;
+  padding: 9px 5px;
+  background: #EAF2F5;
+  color: #29445A;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+
+/* PAPER BACKGROUNDS FOR INDIVIDUAL CARDS */
+
+.education-card,
+.interest-card {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Keep card content above its paper decoration */
+.education-card > :not(.studio-paper-layer):not(.studio-tape-layer):not(.studio-sticker-layer):not(.studio-notes),
+.interest-card > :not(.studio-paper-layer):not(.studio-tape-layer):not(.studio-sticker-layer):not(.studio-notes) {
+  position: relative;
+  z-index: 1;
+}
+
+
+.studio-delete {
+  border: none;
+  border-radius: 8px;
+  padding: 10px;
+  background: #FCE1EB;
+  color: #8D405E;
+  cursor: pointer;
+}
+
+.studio-tip {
+  font-size: 11px !important;
+}
+
+
+
+
+
+@media (max-width: 480px) {
+  .studio-panel {
+    right: 12px;
+    bottom: 75px;
+    width: min(300px, calc(100vw - 24px));
+  }
+
+  .studio-toggle {
+    right: 15px;
+    bottom: 15px;
+  }
+}
+
+.studio-backup-actions {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.studio-backup-button {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #c5dce8;
+  border-radius: 12px;
+  background: #f0faff;
+  color: #29445a;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.studio-backup-button:hover {
+  background: #dff3ff;
+  border-color: #8bbbd2;
+  transform: translateY(-2px);
+}
+
+.studio-backup-button span {
+  margin-right: 4px;
+  font-size: 15px;
+}
+
+/* Papers are now fixed card backgrounds, not movable decorations */
+.studio-paper-layer {
+  display: none;
+}

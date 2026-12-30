@@ -1,0 +1,68 @@
+
+.sticker {
+  position: absolute;
+  width: 90px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  z-index: 3;
+}
+
+/* Individual sticker positions */
+.sticker-bubble {
+  width: 250px;
+  top: -100px;
+  left: -100px;
+  transform: rotate(-12deg);
+}
+
+.sticker-cherry {
+  width: 300px;
+  top: 20px;
+  right: -130px;
+  transform: rotate(15deg);
+}
+
+.sticker-seashell {
+  width: 200px;
+  bottom: -10px;
+  left: -80px;
+  transform: rotate(-10deg);
+}
+
+.sticker-strawberry {
+  width: 200px;
+  top: -130px;
+  right: 65px;
+}
+
+
+.studio-drag-handle {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  padding: 4px 9px;
+  background: #29445A;
+  color: white;
+  border-radius: 6px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.studio-drag-handle:active {
+  cursor: grabbing;
+}
+
+.studio-note {
+  position: absolute;
+  z-index: 20;
+  min-width: 30px;
+  max-width: 90%;
+  white-space: pre-wrap;
+}
+

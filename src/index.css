@@ -120,15 +120,15 @@ a {
 }
 
 .cloud-one {
-  top: 24%;
-  left: 4%;
-  transform: scale(0.9);
+  width: 220px;
+  top: 8%;
+  left: -2%;
 }
 
 .cloud-two {
-  top: 15%;
-  right: 7%;
-  transform: scale(0.7);
+  width: 190px;
+  bottom: 5%;
+  right: -2%;
 }
 
 .floating-star {
@@ -138,8 +138,9 @@ a {
 }
 
 .star-one {
-  top: 35%;
-  left: 48%;
+  width: 55px;
+  top: 18%;
+  right: 12%;
 }
 
 .star-two {
@@ -367,150 +368,86 @@ a {
   transform: translateY(-3px);
 }
 
-/* =================================
-   6. MASCOT
-================================= */
-
-.mascot-area {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 390px;
-}
-
-.mascot-glow {
+.floating-cloud,
+.floating-star {
   position: absolute;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-
-  background: radial-gradient(
-    circle,
-    rgba(169, 221, 245, 0.55),
-    rgba(201, 189, 245, 0.2),
-    transparent 70%
-  );
-
-  filter: blur(10px);
+  pointer-events: none;
+  object-fit: contain;
+  z-index: -1;
 }
 
-.mascot {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.mascot-antenna {
-  position: relative;
-  z-index: 2;
-  color: #e7ad5a;
-  font-size: 32px;
-  margin-bottom: -4px;
-}
-
-.mascot-face {
-  position: relative;
-  width: 175px;
-  height: 155px;
-
-  border-radius: 48% 48% 44% 44%;
-  background: linear-gradient(145deg, white, #dff1ff);
-
-  border: 4px solid white;
-  box-shadow:
-    inset -10px -10px 20px rgba(135, 184, 220, 0.15),
-    0 15px 35px rgba(90, 140, 180, 0.15);
-}
-
-.mascot-eyes {
-  display: flex;
-  justify-content: center;
-  gap: 48px;
-  padding-top: 57px;
-}
-
-.mascot-eyes span {
-  width: 9px;
-  height: 13px;
-  border-radius: 50%;
-  background: #435773;
-}
-
-.mascot-cheeks {
-  display: flex;
-  justify-content: center;
-  gap: 77px;
-  margin-top: -1px;
-}
-
-.mascot-cheeks span {
-  width: 17px;
-  height: 9px;
-  border-radius: 50%;
-  background: #f6b5d0;
-  filter: blur(1px);
-}
-
-.mascot-smile {
-  width: 16px;
-  height: 8px;
-  margin: 0 auto;
-  border-bottom: 2px solid #435773;
-  border-radius: 50%;
-}
-
-.mascot-body {
-  width: 95px;
-  height: 55px;
-  margin-top: -8px;
-  border-radius: 30px 30px 45% 45%;
-  background: linear-gradient(135deg, #f6b5d0, #c9bdf5);
-  border: 3px solid white;
-  box-shadow: 0 10px 20px rgba(180, 150, 200, 0.2);
-}
-
-.mascot-note {
+.cloud-two,
+.star-one {
   position: absolute;
-  bottom: 20px;
-  right: -10px;
-  padding: 12px 16px;
-  border-radius: 12px;
-  background: #fff8df;
-  box-shadow: var(--shadow);
-  font-family: 'Caveat', cursive;
-  font-size: 19px;
-  transform: rotate(4deg);
+  z-index: 3;
+  pointer-events: none;
+  object-fit: contain;
 }
 
-.mascot-note span {
-  color: #df9c57;
+.cloud-one {
+  width: 450px;
+  top: -14%;
+  left: -15%;
 }
+
+.cloud-two {
+  width: 220px;
+  bottom: 5%;
+  right: -2%;
+}
+
+.star-one {
+  width: 55px;
+  top: 18%;
+  right: 12%;
+}
+
 
 /* =================================
-   7. FOOTER
+   6. FOOTER
 ================================= */
 
 .hero-footer {
   position: relative;
   z-index: 1;
 
-  width: min(1100px, 88%);
-  margin: 0 auto;
-  padding: 22px 0;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 25px 7%;
 
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  align-items: center;
 
+  background: #FFF3CF;
   border-top: 1px solid rgba(140, 170, 200, 0.2);
-  color: #8a9aaf;
-  font-size: 12px;
 }
 
+.footer-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+.footer-socials a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #29445A;
+  text-decoration: none;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.footer-socials a:hover {
+  color: #E99ABF;
+  transform: translateY(-4px);
+}
+
+
 /* =================================
-   8. RESPONSIVE DESIGN
+   7. RESPONSIVE DESIGN
 ================================= */
 
 @media (max-width: 850px) {
@@ -601,3 +538,142 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =================================
+   8. CAMERA FRAME
+================================= */
+
+
+.camera-frame {
+  width: min(100%, 360px);
+  padding: 14px;
+  border-radius: 24px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #d9f2ff
+  );
+
+  border: 2px solid rgba(255, 255, 255, 0.9);
+
+  box-shadow:
+    0 20px 45px rgba(41, 68, 90, 0.15),
+    inset 0 2px 5px rgba(255, 255, 255, 0.9);
+}
+
+.camera-top,
+.camera-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 5px;
+  color: #29445a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.camera-rec {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.rec-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff6262;
+  animation: blink 1s infinite;
+}
+
+.camera-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  background: #a9ddf5;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.viewfinder-corners {
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: white;
+  border-style: solid;
+}
+
+.top-left {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.top-right {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+.bottom-left {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+
+.bottom-right {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.focus-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 30px;
+  font-weight: 200;
+}
+
+.camera-timestamp,
+.camera-label {
+  position: absolute;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+.camera-timestamp {
+  top: 20px;
+  right: 20px;
+}
+
+.camera-label {
+  bottom: 20px;
+  left: 20px;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
