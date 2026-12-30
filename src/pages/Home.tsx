@@ -14,8 +14,6 @@ import { toolkitCategories } from "../data/toolkit";
 import {
   Mail,
   ArrowDown,
-  Sparkles,
-  Star,
 } from "lucide-react";
 
 import {
