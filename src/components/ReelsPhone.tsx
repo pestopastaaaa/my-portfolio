@@ -113,14 +113,7 @@ export default function ReelsPhone() {
         </div>
       </div>
 
-      <a
-        className="reels-instagram-link"
-        href="https://www.instagram.com/"
-        target="_blank"
-        rel="noreferrer"
-      >
-        Find me on Instagram ↗
-      </a>
+
 
       <div className="reels-decoration reels-decoration-one">✦</div>
       <div className="reels-decoration reels-decoration-two">♡</div>
