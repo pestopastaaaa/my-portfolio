@@ -138,7 +138,7 @@ export default function About() {
             little moments ♡
             </span>
 
-            <span className="collage-star">✳</span>
+            <span className="collage-star">✦</span>
 
             {/* STICKER COLLAGE */}
 

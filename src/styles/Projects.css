@@ -183,8 +183,11 @@
   height: 100%;
   border-radius: 23px;
   overflow: hidden;
+
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+
+  transform-style: preserve-3d;
   box-shadow: 0 10px 30px rgba(83, 53, 73, 0.09);
 }
 
@@ -442,10 +445,21 @@
   }
 }
 
+
 @media (max-width: 650px) {
   .projects-section {
     padding: 85px 6% 75px;
   }
+
+  .project-card-front {
+  transform: rotateY(0deg);
+  -webkit-backface-visibility: hidden;
+}
+
+.project-card-back {
+  transform: rotateY(180deg);
+  -webkit-backface-visibility: hidden;
+}
 
   .projects-header {
     margin-bottom: 38px;
