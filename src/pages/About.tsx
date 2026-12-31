@@ -13,7 +13,7 @@ import strawberry from "../assets/about/scrapbook/stickers/strawberry.png"
 
 import ReelsPhone from "../components/ReelsPhone";
 
-import ScrapbookStudio from "../components/ScrapbookStudio";
+
 
 const interests = [
   {
@@ -61,7 +61,7 @@ const interests = [
 export default function About() {
   return (
     <main className="about-page">
-      <ScrapbookStudio />
+
 
       {/* PAGE INTRO */}
       <header className="about-heading">

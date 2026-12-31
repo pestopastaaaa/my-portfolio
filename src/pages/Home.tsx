@@ -335,7 +335,7 @@ function App() {
         </div>
 
         <div className="contact-decoration contact-star">
-            ✳
+            ✦
         </div>
 
         <div className="contact-decoration contact-sparkle">

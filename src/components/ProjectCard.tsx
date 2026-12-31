@@ -14,6 +14,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
   const [flipped, setFlipped] = useState(false);
 
     const [currentImage, setCurrentImage] = useState(0);
+    const [currentDescriptionPage, setCurrentDescriptionPage] = useState(0);
 
     const nextImage = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -30,6 +31,16 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         (prev - 1 + project.images.length) % project.images.length
     );
     };
+
+    const descriptionPages =
+        project.descriptionPages?.length
+            ? project.descriptionPages
+            : [project.description];
+
+        const displayedDescriptionPage = Math.min(
+        currentDescriptionPage,
+        descriptionPages.length - 1
+        );
 
   return (
     <motion.div
@@ -125,7 +136,46 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
           <h3>{project.title}</h3>
 
-          <p className="project-description">{project.description}</p>
+        <div className="project-description-area">
+        <p className="project-description">
+            {descriptionPages[displayedDescriptionPage]}
+        </p>
+
+        {descriptionPages.length > 1 && (
+            <div className="description-pagination">
+            <button
+                type="button"
+                onClick={(e) => {
+                e.stopPropagation();
+                setCurrentDescriptionPage((prev) =>
+                    (prev - 1 + descriptionPages.length) %
+                    descriptionPages.length
+                );
+                }}
+                aria-label="Previous description page"
+            >
+                ‹
+            </button>
+
+            <span>
+                {displayedDescriptionPage + 1} / {descriptionPages.length}
+            </span>
+
+            <button
+                type="button"
+                onClick={(e) => {
+                e.stopPropagation();
+                setCurrentDescriptionPage((prev) =>
+                    (prev + 1) % descriptionPages.length
+                );
+                }}
+                aria-label="Next description page"
+            >
+                ›
+            </button>
+            </div>
+        )}
+        </div>
 
           <div className="project-technologies">
             {project.technologies.length > 0 ? (
@@ -137,29 +187,49 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             )}
           </div>
 
-          <div className="project-links">
+            <div className="project-links">
+            {/* Custom links */}
+            {project.links?.map((link) => (
+                <a
+                key={link.label}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                >
+                {link.label.toLowerCase().includes("github") ? (
+                    <FaGithub size={16} />
+                ) : (
+                    <ExternalLink size={16} />
+                )}
+                {link.label}
+                </a>
+            ))}
+
+            {/* GitHub link */}
             {project.github && (
-              <a
+                <a
                 href={project.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-              >
+                >
                 <FaGithub size={16} /> GitHub
-              </a>
+                </a>
             )}
 
+            {/* Demo link */}
             {project.demo && (
-              <a
+                <a
                 href={project.demo}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-              >
+                >
                 <ExternalLink size={16} /> Live Demo
-              </a>
+                </a>
             )}
-          </div>
+            </div>
 
           <button
             className="flip-back-button"

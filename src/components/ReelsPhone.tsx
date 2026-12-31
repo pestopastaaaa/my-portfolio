@@ -122,7 +122,7 @@ export default function ReelsPhone() {
         Find me on Instagram ↗
       </a>
 
-      <div className="reels-decoration reels-decoration-one">✳</div>
+      <div className="reels-decoration reels-decoration-one">✦</div>
       <div className="reels-decoration reels-decoration-two">♡</div>
     </section>
   );
